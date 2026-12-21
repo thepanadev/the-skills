@@ -8,3 +8,4 @@ Puertas, en orden: origen y licencia · lectura y seguridad · funciona · caso 
 | --- | --- | --- | --- | --- | --- | --- |
 | [skill-enabler](catalog/skill-enabler.yaml)  | propia | MIT | `en-revision` | ⏳ ⏳ ⏳ ⏳ ⏳ |  | [demo](https://lab.thepana.dev/vgpu-holo-stickers/) |
 | [instagram-agent-skill](catalog/instagram-agent-skill.yaml)  | publica | MIT | `revisada` | ✅ ✅ ✅ ⏳ ⏳ | [informe](reviews/instagram-agent-skill/2026-12-21.md) |  |
+| [transitions-dev](catalog/transitions-dev.yaml)  | publica | LicenseRef-Transitions.dev | `revisada` | ✅ ✅ ✅ ⏳ ⏳ | [informe](reviews/transitions-dev/2026-12-21.md) | [demo](https://lab.thepana.dev/transitions-dev-galeria/) |
