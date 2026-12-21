@@ -1,0 +1,33 @@
+id: skill-enabler
+nombre: Skill Enabler
+descripcion: Capa intermedia que ayuda a un no experto a sacar resultados profesionales de una skill especializada. Inspecciona, investiga, propone opciones y mantiene un brief.
+tipo: propia
+origen:
+  autor: thepanadev
+  repo: https://github.com/thepanadev/the-skills
+  ruta: plugins/skill-enabler
+  commit: ""
+  version: 0.1.0
+licencia:
+  spdx: MIT
+  archivo: plugins/skill-enabler/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
+componentes:
+  skills: [skill-enabler]
+  scripts: []
+  red: Ninguna propia. Pide al agente investigar en la web cuando haga falta.
+  credenciales: ninguna
+  escribe_en: []
+  dependencias: ninguna
+estado: en-revision
+puertas:
+  origen_licencia: pendiente
+  lectura_seguridad: pendiente
+  funciona: pendiente
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: []
+notas: >-
+  Caso real en curso: holo-stickers (playground en ~/the-workspace/holo-stickers).
+  Licencia MIT elegida por Fer el 2026-12-21. La puerta 1 se cierra al fijar el commit tras el merge.

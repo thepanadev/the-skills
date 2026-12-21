@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "the-pana-approved",
+  "description": "Skills revisadas y aprobadas por the-pana. Generado desde catalog/; no editar a mano.",
+  "owner": {
+    "name": "thepanadev",
+    "url": "https://github.com/thepanadev"
+  },
+  "plugins": []
+}
