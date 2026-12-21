@@ -30,4 +30,5 @@ puertas:                        # pasa | falla | pendiente | n/a
   caso_real: pendiente
   calidad: pendiente
 revisiones: []                  # rutas a reviews/<id>/<fecha>.md
+demos: []                       # URLs de sus demos en the pana lab (https://lab.thepana.dev/<slug>/)
 notas: ""
