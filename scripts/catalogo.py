@@ -53,6 +53,9 @@ def validar(path, f):
             err.append("origen.commit debe ser un sha de 40 caracteres en skills públicas y forks")
         if not origen.get("repo"):
             err.append("origen.repo vacío")
+    for u in f.get("demos") or []:
+        if not str(u).startswith("https://"):
+            err.append(f"la demo '{u}' debe ser una URL https")
     for r in f["revisiones"] or []:
         if not (ROOT / r).is_file():
             err.append(f"la revisión '{r}' no existe")
@@ -100,14 +103,15 @@ def generar(fichas):
         puertas = " ".join(ICONO[f["puertas"][p]] for p in PUERTAS)
         informe = f["revisiones"][-1] if f["revisiones"] else ""
         enlace = f"[informe]({informe})" if informe else ""
+        demos = " ".join(f"[demo]({u})" for u in f.get("demos") or [])
         filas.append(f"| [{f['id']}](catalog/{f['id']}.yaml) {sello} | {f['tipo']} | "
-                     f"{f['licencia']['spdx']} | `{f['estado']}` | {puertas} | {enlace} |")
+                     f"{f['licencia']['spdx']} | `{f['estado']}` | {puertas} | {enlace} | {demos} |")
     md = ("# Catálogo\n\n"
           "Generado por `scripts/catalogo.py` a partir de `catalog/*.yaml`. No editar a mano.\n\n"
           "Puertas, en orden: origen y licencia · lectura y seguridad · funciona · caso real · "
           "calidad. ✅ pasa · ⏳ pendiente · ❌ falla · ➖ no aplica. 🏅 = the-pana-approved.\n\n"
-          "| Skill | Tipo | Licencia | Estado | Puertas | Revisión |\n"
-          "| --- | --- | --- | --- | --- | --- |\n" + "\n".join(filas) + "\n")
+          "| Skill | Tipo | Licencia | Estado | Puertas | Revisión | Demos |\n"
+          "| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(filas) + "\n")
     mkt = {
         "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
         "name": "the-pana-approved",

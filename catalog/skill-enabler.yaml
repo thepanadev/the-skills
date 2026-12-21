@@ -28,6 +28,8 @@ puertas:
   caso_real: pendiente
   calidad: pendiente
 revisiones: []
+demos:
+  - https://lab.thepana.dev/vgpu-holo-stickers/
 notas: >-
-  Caso real en curso: holo-stickers (playground en ~/the-workspace/holo-stickers).
+  Caso real en curso: holo-stickers (demo en the pana lab, código en thepanadev/the-pana-lab).
   Licencia MIT elegida por Fer el 2026-12-21. La puerta 1 se cierra al fijar el commit tras el merge.
