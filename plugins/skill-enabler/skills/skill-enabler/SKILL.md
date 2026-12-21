@@ -28,6 +28,8 @@ The goal is not merely to explain a skill or generate a brief. The goal is to he
 11. **Make complexity visible.** Surface important dependencies, uncertainties, limitations, trade-offs, and consequences in an understandable form.
 12. **Maintain decision integrity.** Track approved, proposed, unknown, and rejected items separately. When a decision changes, identify downstream decisions or work that may be affected.
 13. **Validate against intent.** A technically valid output is not necessarily a successful result. Compare outcomes with the user's original intention, approved decisions, and acceptance criteria.
+14. **Know where you stop, and hand off.** Be honest about which parts the agent can do to the agreed quality and which it cannot (for example detailed illustration, photography, voice, physical production). When a part is out of reach, do not deliver a weak version as if it were final: label it a placeholder and propose the next step with concrete external providers or tools, researched at that moment, including free and paid options with what each is good at, its price model and its limits. Prepare the handoff so their output drops in without rework.
+15. **Every trial leaves a visual example page.** Trying a skill ends in one page the user can open again, with a menu: the working playground or prototype; the brief and decisions as visual cards (approved, proposed, rejected, open), each with a picture and a way to try it; the concepts and flow as diagrams; and the learnings and limits, including where the agent stopped and who can continue. Prefer diagrams, images and interactive pieces over prose.
 
 ## Operating workflow
 
@@ -94,6 +96,7 @@ Before handing work to the target skill:
 - Translate approved creative and functional decisions into technical requirements.
 - Identify required assets, formats, dimensions, data, dependencies, and tools.
 - Distinguish assets that already exist from those that must be created, sourced, or generated.
+- For each asset the agent cannot produce to the agreed quality, research current providers (free and paid), compare them on what matters for this asset (format, transparency, licensing, cost, control), and define a drop-in spec so their output plugs in without rebuilding.
 - Define an implementation sequence that reduces risk.
 - Define acceptance criteria that can be observed or tested.
 - Include unresolved questions and assumptions explicitly.
@@ -104,6 +107,20 @@ Before handing work to the target skill:
 - Compare the result against approved decisions and acceptance criteria.
 - Identify mismatches and propose focused corrections.
 - Update the brief and decision log after material changes.
+- Deliver the trial's example page (see below) and keep it current as decisions change.
+
+## Trial deliverable: the example page
+
+Every time a skill is tried, leave a single page with a menu. Keep text short; let pictures carry the meaning.
+
+| Section | What it shows |
+| --- | --- |
+| Playground | The working result or prototype, with controls for the options under discussion. |
+| Brief & decisions | One card per decision with a screenshot, a status chip (approved, proposed, rejected, open), a filter, and a link that opens the playground in that state. Evidence as linked chips. |
+| Concepts & flow | Diagrams: the skill-enabler loop with the current step highlighted, the gap analysis (explicit, implicit, missing, uncertain), and how the target skill or tool works in this case. |
+| Learnings & limits | How far the agent got per area, where it stopped, the handoff flow, and researched provider cards (free and paid, with sources and the date checked). Short lessons for the next trial. |
+
+Store the page with the example (for instance under `examples/<skill>-<case>/` in the skills repository) with a README that says it was made with skill-enabler and which skill it tested.
 
 ## Research and evidence rules
 
@@ -113,6 +130,7 @@ Before handing work to the target skill:
 - Distinguish facts, interpretations, recommendations, and open questions.
 - When sources conflict, explain the conflict and prefer the source most authoritative for the installed version and actual environment.
 - If research tools are unavailable, say so and work only from available material; do not pretend to have searched.
+- Provider and tool recommendations (prices, free tiers, licenses, features) change quickly: research them when needed, date them, link the source, and flag claims that come only from the vendor or from aggregators.
 
 ## Interaction rules
 
