@@ -1,0 +1,33 @@
+# Ficha de una skill. Copiar a catalog/<id>.yaml. Ver docs/sello.md.
+id: mi-skill                    # igual que el nombre del archivo
+nombre: Mi skill
+descripcion: Una frase sobre qué hace y cuándo usarla.
+tipo: publica                   # propia | publica | fork
+origen:
+  autor: Nombre del autor
+  repo: https://github.com/autor/repo
+  ruta: .                       # carpeta dentro del repo
+  plugin: ""                    # nombre en su plugin.json, si trae uno (si no, se usa id)
+  commit: ""                    # sha de 40 caracteres revisado (obligatorio salvo en propias)
+  version: ""                   # la que declara el autor, si declara
+licencia:
+  spdx: MIT                     # identificador SPDX, o UNLICENSED
+  archivo: LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright.
+componentes:
+  skills: []                    # nombres de las skills que trae
+  scripts: []                   # rutas de scripts ejecutables
+  red: ninguna                  # ninguna | describe a qué se conecta
+  credenciales: ninguna
+  escribe_en: []                # rutas fuera del directorio de trabajo
+  dependencias: ninguna
+estado: inventariada            # inventariada | en-revision | revisada | aprobada | rechazada | retirada
+puertas:                        # pasa | falla | pendiente | n/a
+  origen_licencia: pendiente
+  lectura_seguridad: pendiente
+  funciona: pendiente
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: []                  # rutas a reviews/<id>/<fecha>.md
+notas: ""

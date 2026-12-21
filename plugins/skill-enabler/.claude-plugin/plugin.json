@@ -1,0 +1,8 @@
+{
+  "name": "skill-enabler",
+  "description": "Ayuda a no expertos a sacar resultados profesionales de una skill especializada: inspecciona, investiga, propone opciones y prepara un brief validado.",
+  "version": "0.1.0",
+  "author": { "name": "thepanadev" },
+  "repository": "https://github.com/thepanadev/the-skills",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,42 @@
+id: instagram-agent-skill
+nombre: Instagram agent skill
+descripcion: Trece skills para llevar una cuenta de Instagram (Reels, captions, carruseles, stories, perfil, plan semanal, comentarios, DMs, auditoría y un humanizador). Escriben; no publican.
+tipo: publica
+origen:
+  autor: Jake Schincariol
+  repo: https://github.com/Jakeschincariol/instagram-agent-skill
+  ruta: .
+  plugin: instagram-agent       # nombre en su plugin.json
+  commit: d03c56bb598be770c60b201f94237e5d1a4268a6
+  version: 1.0.0
+licencia:
+  spdx: MIT
+  archivo: LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso "Copyright (c) 2026 Jake Schincariol" y el texto MIT en cualquier copia.
+componentes:
+  skills: [ig-audit, ig-caption, ig-carousel, ig-comment, ig-dm, ig-human, ig-plan, ig-profile, ig-reel, ig-reply, ig-repurpose, ig-story, ig-viral]
+  scripts:
+    - skills/ig-caption/caption.py
+    - skills/ig-human/humanize.py
+    - skills/ig-human/detect.py
+    - skills/ig-reel/hookscore.py
+    - skills/ig-reel/beats.py
+    - skills/ig-viral/swipe.py
+  red: >-
+    Los scripts no usan red. ig-viral pide al agente navegar Instagram con el navegador
+    del usuario (lectura manual) y sugiere yt-dlp opcional para YouTube Shorts.
+  credenciales: ninguna. Prohíbe explícitamente pedir contraseñas o iniciar sesión.
+  escribe_en: ["~/.claude/instagram/ (voice.md, swipe.md, plan.md, log.md)"]
+  dependencias: Python 3, solo biblioteca estándar. yt-dlp opcional y no incluido.
+estado: revisada
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pasa
+  funciona: pasa
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: [reviews/instagram-agent-skill/2026-12-21.md]
+notas: >-
+  Solo en inglés: el léxico del humanizador y los regex de hooks no sirven para contenido
+  en español. Para el sello falta un caso real y decidir si hace falta un fork en español.
