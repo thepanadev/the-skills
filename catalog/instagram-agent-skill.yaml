@@ -38,5 +38,6 @@ puertas:
   calidad: pendiente
 revisiones: [reviews/instagram-agent-skill/2026-12-21.md]
 notas: >-
-  Solo en inglés: el léxico del humanizador y los regex de hooks no sirven para contenido
-  en español. Para el sello falta un caso real y decidir si hace falta un fork en español.
+  Solo en inglés y la cuenta de Fer es en español: el léxico del humanizador y los regex
+  de hooks no sirven tal cual. Camino al sello: fork en thepanadev/ con léxico y regex en
+  español (MIT lo permite), revisar el fork y probarlo en un caso real.

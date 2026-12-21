@@ -9,10 +9,10 @@ origen:
   commit: ""
   version: 0.1.0
 licencia:
-  spdx: UNLICENSED
-  archivo: ""
-  redistribuible: false
-  obligaciones: Falta elegir licencia antes de distribuir.
+  spdx: MIT
+  archivo: plugins/skill-enabler/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
 componentes:
   skills: [skill-enabler]
   scripts: []
@@ -30,4 +30,4 @@ puertas:
 revisiones: []
 notas: >-
   Caso real en curso: holo-stickers (playground en ~/the-workspace/holo-stickers).
-  La puerta 1 queda pendiente hasta elegir licencia.
+  Licencia MIT elegida por Fer el 2026-12-21. La puerta 1 se cierra al fijar el commit tras el merge.

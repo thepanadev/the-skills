@@ -25,9 +25,7 @@ Referencia de formatos: https://code.claude.com/docs/en/plugins/marketplace-refe
 - **Otros agentes:** `SKILL.md` es texto plano con frontmatter; se puede pegar al inicio de una
   conversación como modo, aunque se pierden los scripts.
 
-## Decisión pendiente: licencia de las skills propias
+## Licencia de las skills propias
 
-`thepanadev/the-skills` es público, así que cualquiera puede leer y añadir el marketplace. Las
-skills propias aún no tienen licencia (`UNLICENSED`): sin ella, nadie más tiene permiso legal
-para usarlas ni redistribuirlas. Antes de distribuir hay que elegir una (por ejemplo MIT, o
-CC BY 4.0 si se quieren tratar como contenido) y añadir `LICENSE`.
+MIT (decidido por Fer el 2026-12-21). `LICENSE` en la raíz cubre el repo y cada plugin propio
+lleva su copia en `plugins/<id>/LICENSE` para que viaje con él al instalarse.
