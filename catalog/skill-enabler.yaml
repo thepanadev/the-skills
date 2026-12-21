@@ -6,8 +6,8 @@ origen:
   autor: thepanadev
   repo: https://github.com/thepanadev/the-skills
   ruta: plugins/skill-enabler
-  commit: ""
-  version: 0.1.0
+  commit: 07208048ef28474cd24d2dbe194062fe6747e0c4
+  version: 0.2.0
 licencia:
   spdx: MIT
   archivo: plugins/skill-enabler/LICENSE
@@ -20,16 +20,17 @@ componentes:
   credenciales: ninguna
   escribe_en: []
   dependencias: ninguna
-estado: en-revision
+estado: revisada
 puertas:
-  origen_licencia: pendiente
-  lectura_seguridad: pendiente
-  funciona: pendiente
-  caso_real: pendiente
+  origen_licencia: pasa
+  lectura_seguridad: pasa
+  funciona: pasa
+  caso_real: pasa
   calidad: pendiente
-revisiones: []
+revisiones: [reviews/skill-enabler/2026-12-21.md]
 demos:
+  - https://lab.thepana.dev/transitions-dev-galeria/
   - https://lab.thepana.dev/vgpu-holo-stickers/
 notas: >-
-  Caso real en curso: holo-stickers (demo en the pana lab, código en thepanadev/the-pana-lab).
-  Licencia MIT elegida por Fer el 2026-12-21. La puerta 1 se cierra al fijar el commit tras el merge.
+  Falta la puerta 5: medir cuándo se activa sola. El commit fijado es el último que cambió
+  plugins/skill-enabler; si esa carpeta cambia, hay que revisarla otra vez.
