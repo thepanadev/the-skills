@@ -1,0 +1,30 @@
+id: next-rung
+nombre: Next Rung
+descripcion: Lee cómo pides las cosas y te descubre el siguiente escalón, sea un nombre, una técnica o una idea que cambia la pregunta, con prueba en tus prompts y algo para probar ya.
+tipo: propia
+origen:
+  autor: thepanadev
+  repo: https://github.com/thepanadev/the-skills
+  ruta: plugins/next-rung
+  version: 0.1.0
+licencia:
+  spdx: MIT
+  archivo: plugins/next-rung/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
+componentes:
+  skills: [next-rung]
+  scripts: [plugins/next-rung/skills/next-rung/scripts/collect_prompts.py]
+  red: Ninguna propia. Pide al agente comprobar cada concepto en la web.
+  credenciales: ninguna. El script tapa los formatos de clave más comunes que encuentre en los prompts.
+  escribe_en: ["~/.claude/next-rung/ledger.md, solo si el usuario acepta", "el archivo que se indique en --out"]
+  dependencias: ninguna (Python 3)
+estado: en-revision
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pendiente
+  funciona: pendiente
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: [reviews/next-rung/2026-12-22.md]
+notas: Falta probar el script con un historial real, que Fer valide su caso y medir cuándo se activa sola.
