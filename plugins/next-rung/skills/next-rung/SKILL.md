@@ -1,6 +1,6 @@
 ---
 name: next-rung
-description: Discover what the user does not know they can ask for. Reads the user's own prompts as evidence of where they stand in each topic they care about, then surfaces the few concepts, techniques and model capabilities that are their next step, or that change how they see the problem, each with proof from their prompts and something to try now. Use whenever the user wants to level up, get to an expert or "top 1%" level, asks "what am I missing", "what don't I know", "what else could I ask for", "how would an expert ask this", "surprise me with what you can do", asks to review or analyze their prompts, or feels their results are stuck at the same level. In Spanish, "subir de nivel", "siguiente escalón", "qué me falta por saber", "qué no sé que puedo pedir", "analiza mis prompts". Not for polishing one prompt, or for finding gaps in a single coding task's spec.
+description: Discover what the user does not know they can ask for. Reads the user's own prompts as evidence of where they stand in each topic they care about, then surfaces the few concepts, techniques and model capabilities that are their next step, or that change how they see the problem, each with proof from their prompts and something to try now. Use whenever the user wants to level up, get to an expert or "top 1%" level, asks "what am I missing", "what don't I know", "what else could I ask for", "how would an expert ask this", "surprise me with what you can do", asks to review or analyze their prompts, or feels their results are stuck at the same level. In Spanish, "subir de nivel", "siguiente escalón", "qué me falta por saber", "qué no sé que puedo pedir", "analiza mis prompts", "índice de escalones". Not for polishing one prompt, or for finding gaps in a single coding task's spec.
 ---
 
 # Next Rung
@@ -104,14 +104,15 @@ Don't grade the person or flatter them. Say what the prompts show: "you describe
 Keep a small ledger so the next run starts higher. Use the memory system available, or else ask to create `~/.claude/next-rung/ledger.md`. If nothing can be saved, skip it. It is personal: never put it, or quotes from their prompts, in a public repository.
 
 ```markdown
-| Concept | Topic | Kind | Status | Evidence | Date |
+| Concept | Topic | Kind | Needs first | Status | Evidence | Date |
 ```
 
-Statuses: `offered`, `tried`, `owned`, `rejected`. A concept is owned when the user uses it unprompted, in their own request. Agreeing or saying "nice" doesn't count. On each run, look for that first and tell them what they've made theirs, because it is the only honest measure of progress. If something offered is never used, the rung was too high or not useful. Try a different one instead of repeating it.
+Statuses: `ahead` (in the index, not yet offered), `offered`, `tried`, `owned`, `rejected`. A concept is owned when the user uses it unprompted, in their own request. Agreeing or saying "nice" doesn't count. On each run, look for that first and tell them what they've made theirs, because it is the only honest measure of progress. If something offered is never used, the rung was too high or not useful. Try a different one instead of repeating it.
 
 ## Scope of a run
 
 - **"What am I missing?"**, open: the full workflow over their main topics.
 - **A named topic** ("take me to the top in X"): one topic, and close with the route: three to five rungs in order, each depending on the one before. Detail only the first.
+- **The index** ("show me the rungs left to climb", "índice de escalones"): every rung still ahead, grouped by their topics and ordered by what depends on what. Start from the ledger and mark each one as owned, within reach, or waiting on another. This is the one case where more than three is right. For each give the name, what it lets them control, a prompt and a check. Stop a route where the evidence stops instead of padding it, and say that the far rungs may change. A picture of the stairs beats a list.
 - **A single prompt in front of you**: skip the history. Offer the one concept that would most change that request.
 - **During other work**: only if the user has asked for ongoing suggestions. One line at the end, at most once per session.
