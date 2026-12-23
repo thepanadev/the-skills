@@ -1,0 +1,8 @@
+{
+  "name": "next-rung",
+  "description": "Lee cómo pides las cosas y te descubre el siguiente escalón: el nombre, la técnica o la idea que aún no sabes que puedes pedir.",
+  "version": "0.1.0",
+  "author": { "name": "thepanadev" },
+  "repository": "https://github.com/thepanadev/the-skills",
+  "license": "MIT"
+}
