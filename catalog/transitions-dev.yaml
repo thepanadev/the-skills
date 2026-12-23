@@ -1,0 +1,36 @@
+id: transitions-dev
+nombre: transitions-dev
+descripcion: Más de cincuenta transiciones de interfaz en CSS y JavaScript, con reglas para elegir la adecuada y revisar las que ya tiene un proyecto.
+tipo: publica
+origen:
+  autor: Jakub Antalik
+  repo: https://github.com/Jakubantalik/transitions.dev
+  ruta: skills/transitions-dev
+  plugin: ""
+  commit: c9e195088f3d7018d29f859e0e6d1d7d8634355a
+  version: ""
+licencia:
+  spdx: LicenseRef-Transitions.dev
+  archivo: skills/transitions-dev/LICENSE.txt
+  redistribuible: false
+  obligaciones: Uso libre en proyectos personales y comerciales. No se puede publicar la colección, ni una parte sustancial, como otra librería. Aquí solo se enlaza.
+componentes:
+  skills: [transitions-dev]
+  scripts: []
+  red: ninguna. Los enlaces a transitions.dev son informativos.
+  credenciales: ninguna
+  escribe_en: []
+  dependencias: ninguna
+demos: ["https://lab.thepana.dev/transitions-dev-galeria/"]
+estado: revisada
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pasa
+  funciona: pasa
+  caso_real: pasa
+  calidad: pendiente
+revisiones: [reviews/transitions-dev/2026-12-21.md]
+notas: >-
+  Solo se revisó la skill transitions-dev, no las otras tres del repo ni la versión de pago.
+  Conviene usarla con skill-enabler: acierta en qué animar, pero sus recetas necesitan
+  ajustes. Caso real: la portada de the-pana-lab, versión expresiva elegida por Fer.
