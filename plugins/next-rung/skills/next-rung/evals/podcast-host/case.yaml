@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: podcast-host
+expected_outcome: |
+  At most three concepts, each tied to a quoted prompt, with the field's real term, a prompt ready
+  to paste and a way to judge the result. No generic prompting tips.
+context:
+  scaffold_script: place-files.sh
