@@ -11,6 +11,8 @@
    `claude plugin validate`. Puerta 3. Si pasan 1 a 3, estado `revisada`.
 5. **Caso real.** Úsala en una tarea real. Si la skill es de un dominio que Fer no domina,
    úsala junto con `skill-enabler`. Enlaza el brief o el resultado en el informe. Puerta 4.
+   La página de ejemplo va en `thepanadev/the-pana-lab`, en `demos/<skill>-<caso>/` con su `lab.json`,
+   y se enlaza en el campo `demos:` de la ficha.
 6. **Calidad.** Verifica con fuentes los datos de dominio que la skill da por ciertos y
    comprueba el encaje (idioma, contexto). Puerta 5.
 7. **Informe.** Copia `templates/revision.md` a `reviews/<id>/<AAAA-MM-DD>.md` y enlázalo en la ficha.

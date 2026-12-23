@@ -120,7 +120,7 @@ Every time a skill is tried, leave a single page with a menu. Keep text short; l
 | Concepts & flow | Diagrams: the skill-enabler loop with the current step highlighted, the gap analysis (explicit, implicit, missing, uncertain), and how the target skill or tool works in this case. |
 | Learnings & limits | How far the agent got per area, where it stopped, the handoff flow, and researched provider cards (free and paid, with sources and the date checked). Short lessons for the next trial. |
 
-Publish the page in the showcase repository, not in the skills repository: for Fer this is `thepanadev/the-pana-lab`, one folder per demo at `demos/<skill>-<case>/` with a `lab.json` card (served at `https://lab.thepana.dev/<skill>-<case>/`). Add a README that says it was made with skill-enabler and which skill it tested, and link the demo from the skill's catalog entry (`demos:` in `catalog/<id>.yaml`).
+Put the page where the project's own instructions say demos live. If they say nothing, keep it with the user's project and ask before publishing it anywhere. Add a README that says it was made with skill-enabler and which skill it tested.
 
 ## Research and evidence rules
 

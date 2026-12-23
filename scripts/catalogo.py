@@ -8,6 +8,7 @@ Uso:
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +27,19 @@ REQUERIDOS = ["id", "nombre", "descripcion", "tipo", "origen", "licencia", "comp
               "estado", "puertas", "revisiones"]
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 ICONO = {"pasa": "✅", "falla": "❌", "pendiente": "⏳", "n/a": "➖"}
+
+
+def validar_commit_propio(id_, commit):
+    """La revisión vale para un commit: si el código cambió después, hay que revisar otra vez."""
+    if not SHA_RE.match(commit):
+        return ["origen.commit debe ser un sha de 40 caracteres para estar revisada o aprobada"]
+    r = subprocess.run(["git", "diff", "--quiet", commit, "--", f"plugins/{id_}"], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode == 1:
+        return [f"plugins/{id_} cambió desde el commit revisado {commit[:7]}"]
+    if r.returncode:
+        return [f"no se pudo comparar con {commit[:7]}: {r.stderr.strip()}"]
+    return []
 
 
 def validar(path, f):
@@ -65,6 +79,8 @@ def validar(path, f):
                 err.append(f"estado '{f['estado']}' exige la puerta '{p}' en pasa")
         if not f["revisiones"]:
             err.append(f"estado '{f['estado']}' exige al menos un informe en revisiones")
+    if f["tipo"] == "propia" and f["estado"] in ("revisada", "aprobada"):
+        err += validar_commit_propio(f["id"], str(origen.get("commit", "")))
     if f["estado"] == "aprobada":
         for p in PUERTAS:
             if puertas.get(p) not in ("pasa", "n/a"):
