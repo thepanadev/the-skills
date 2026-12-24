@@ -1,0 +1,8 @@
+{
+  "name": "afinalo",
+  "description": "Cuando sabes lo que te gusta al verlo pero no sabes explicarlo: 16 opciones cortas, marcas sí o no, y en dos o tres rondas tu gusto queda escrito en reglas.",
+  "version": "0.1.0",
+  "author": { "name": "thepanadev" },
+  "repository": "https://github.com/thepanadev/the-skills",
+  "license": "MIT"
+}
