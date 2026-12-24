@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light;--bg:#ffd91f;--ink:#17120a;--paper:#fff6cf;--done:#ff2f6d;--wait:#e2b900}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Anybody,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{padding:clamp(24px,4vw,56px) max(4vw,16px);max-width:1240px;margin:auto}
+h1,h2{font-weight:850;font-stretch:125%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(20px,2.6vw,26px)}
+p{margin:0;max-width:64ch}h1+p{margin-top:10px}a{color:inherit;text-underline-offset:3px}
+button{font-family:inherit;font-weight:750;font-size:15px;line-height:1.2;color:var(--ink);cursor:pointer;touch-action:manipulation;min-height:44px}
+:focus-visible{outline:4px solid var(--done);outline-offset:3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:15px;font-weight:700}
+.key i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:7px}
+#top{margin-top:24px}#top:empty{display:none}
+#top .rung{width:100%;min-height:92px;font-size:clamp(19px,3vw,28px);border-radius:16px;margin-top:6px}
+#topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:30px}
+.stairs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:5px;margin-top:10px}
+.rung{border:0;border-radius:12px 12px 0 0;padding:12px 10px;text-align:left;font-weight:750;font-size:15px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;gap:8px;hyphens:auto;overflow-wrap:break-word}
+.rung small{font-size:13px;font-weight:600}
+.owned,.k-owned{background:var(--done)}.near,.k-near{background:var(--ink)}.rung.near{color:var(--bg)}.wait,.k-wait{background:var(--wait)}
+.rung.linked{box-shadow:inset 0 0 0 4px var(--done)}
+.rung[aria-pressed=true]{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--done)}
+#card{background:var(--ink);color:var(--paper);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:34px;scroll-margin-top:12px}
+#card h2{font-size:clamp(24px,3.6vw,38px)}#card h3{font-size:16px;font-weight:850;margin:18px 0 2px;color:var(--bg)}#card p{max-width:80ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions button{background:none;border:2.5px solid var(--paper);color:var(--paper);border-radius:99px;padding:8px 18px;min-width:190px}
+.actions .main{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+#progress{background:none;border:2.5px solid var(--ink);border-radius:99px;padding:8px 18px;min-width:190px;margin-top:16px}
+.note{margin-top:30px}
+@media(max-width:760px){#topics{grid-template-columns:minmax(0,1fr)}.rung{font-size:14px}.actions button{width:100%}}
+</style></head><body><main>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="key"><span><i class="k-near"></i><b data-ui="near"></b></span><span><i class="k-wait"></i><b data-ui="wait"></b></span><span><i class="k-owned"></i><b data-ui="owned"></b></span><span id="count" role="status"></span></div>
+<div id="top"></div><div id="topics"></div>
+<section id="card" aria-live="polite"></section>
+<button id="progress" data-ui="progress"></button>
+<p class="note" id="note"></p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const UI={
+en:{near:'Within reach',wait:'Needs another first',owned:'Climbed',progress:'Copy my progress',count:'{done} of {all} climbed',before:'First',controls:'What you control',ask:'Ask for it like this',check:'You’ll know it works if',opens:'Opens the way to',source:'Follow the thread',said:'It comes from',copy:'Copy the prompt',branch:'Copy the whole branch',mark:'I’ve climbed it',unmark:'Remove the mark',copied:'Copied',failed:'Couldn’t copy',
+ intro:'Each staircase is one of your topics. Tap a step to see what it lets you control. Mark it as climbed and the ones above it open.',note:'The higher the step, the more it may change. Your marks stay in this browser: copy your progress and paste it to your agent so it remembers.',
+ branchText:`Take me up this branch one step at a time. Build each step on my real material, stop so I can try it, and go on only when I say so.`,done:'Climbed',left:'Left'},
+es:{near:'A tu alcance',wait:'Pide otro antes',owned:'Subido',progress:'Copiar mi avance',count:'{done} de {all} subidos',before:'Antes',controls:'Qué controlas',ask:'Pídelo así',check:'Sabrás que funciona si',opens:'Abre el camino a',source:'Para tirar del hilo',said:'Sale de',copy:'Copiar encargo',branch:'Copiar la rama entera',mark:'Ya lo he subido',unmark:'Quitar marca',copied:'Copiado',failed:'No se pudo copiar',
+ intro:'Cada escalera es un tema tuyo. Toca un escalón para ver qué controlas con él. Cuando lo marques como subido, se abren los que dependen de él.',note:'Cuanto más arriba, más puede cambiar. Tus marcas se quedan en este navegador: copia tu avance y pégaselo a tu agente para que lo recuerde.',
+ branchText:`Súbeme por esta rama, un escalón cada vez. Haz cada uno con mi material real, para para que lo pruebe y sigue solo cuando yo lo diga.`,done:'Subidos',left:'Por subir'}};
+const t={...(UI[D.lang]||UI.en),...(D.ui||{})},$=i=>document.getElementById(i),R=D.rungs,by=new Map(R.map(r=>[r.id,r]));
+document.documentElement.lang=D.lang||'en';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='sube-de-nivel:'+(D.id||D.title);
+let done=new Set(R.filter(r=>r.status==='owned').map(r=>r.id));
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))s.forEach(i=>by.has(i)&&done.add(i))}catch{}
+const needs=r=>r.needs||[],missing=r=>needs(r).filter(i=>!done.has(i)),state=r=>done.has(r.id)?'owned':missing(r).length?'wait':'near';
+// Height is how many steps have to be climbed first, so two steps that open together stand level.
+const depth=r=>needs(r).length?1+Math.max(...needs(r).map(i=>depth(by.get(i)))):0;
+const topicDepth=r=>{const q=needs(r).map(i=>by.get(i)).filter(x=>x.topic===r.topic);return q.length?1+Math.max(...q.map(topicDepth)):0};
+const above=id=>{const out=[],go=i=>R.forEach(r=>{if(needs(r).includes(i)&&!out.includes(r)){out.push(r);go(r.id)}});go(id);return out};
+const below=id=>{const out=[],go=i=>needs(by.get(i)).forEach(q=>{if(!out.includes(by.get(q))){go(q);out.push(by.get(q))}});go(id);return out};
+let sel=by.has(location.hash.slice(1))?location.hash.slice(1):by.has(D.start)?D.start:(R.find(r=>state(r)==='near')||R[0]).id;
+const step=(r,tall)=>{const m=missing(r),s=state(r),linked=needs(by.get(sel)).includes(r.id)||needs(r).includes(sel);
+ return `<button class="rung ${s}${linked?' linked':''}" data-id="${esc(r.id)}" aria-pressed="${r.id===sel}"${tall?` style="height:${112+topicDepth(r)*56}px"`:''}><span>${esc(r.name)}</span><small>${s==='wait'?esc(t.before+': '+m.map(i=>by.get(i).name).join(', ')):esc(t[s])}</small></button>`};
+const section=(h,html)=>html?`<h3>${esc(h)}</h3>${html}`:'',par=s=>s?`<p>${esc(s)}</p>`:'';
+function paint(){
+ $('top').innerHTML=R.filter(r=>r.topic==='top').map(r=>step(r)).join('');
+ $('topics').innerHTML=D.topics.map(x=>`<section><h2>${esc(x.name)}</h2><div class="stairs">${R.filter(r=>r.topic===x.id).sort((a,b)=>topicDepth(a)-topicDepth(b)).map(r=>step(r,true)).join('')}</div></section>`).join('');
+ const r=by.get(sel),up=R.filter(x=>needs(x).includes(sel)).map(x=>x.name).join(', ');
+ $('count').textContent=t.count.replace('{done}',done.size).replace('{all}',R.length);
+ $('card').innerHTML=`<h2>${esc(r.name)}</h2>${r.term?`<p><i>${esc(r.term)}</i></p>`:''}${section(t.said,par(r.evidence))}${section(t.controls,par(r.controls))}${section(t.before,par(missing(r).map(i=>by.get(i).name).join(', ')))}${section(t.ask,par(r.prompt))}${section(t.check,par(r.check))}${section(t.opens,par(up))}${section(t.source,r.source?`<p><a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a></p>`:'')}<div class="actions"><button class="main" id="copy">${esc(t.copy)}</button><button id="branch">${esc(t.branch)}</button><button id="mark">${esc(done.has(sel)?t.unmark:t.mark)}</button></div>`}
+async function copy(b,text){if(b.style.width)return;const was=b.textContent;b.style.width=b.offsetWidth+'px';try{await navigator.clipboard.writeText(text);b.textContent=t.copied}catch{b.textContent=t.failed}setTimeout(()=>{b.textContent=was;b.style.width=''},1600)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id){sel=b.dataset.id;try{history.replaceState(null,'','#'+sel)}catch{}paint();document.querySelector(`[data-id="${CSS.escape(sel)}"]`).focus({preventScroll:true});$('card').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ else if(b.id==='mark'){done.has(sel)?done.delete(sel):done.add(sel);try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch{}paint();$('mark').focus({preventScroll:true})}
+ else if(b.id==='copy')copy(b,by.get(sel).prompt);
+ else if(b.id==='branch')copy(b,t.branchText+'\n\n'+[...below(sel).filter(r=>!done.has(r.id)),by.get(sel),...above(sel)].map((r,i)=>`${i+1}. ${r.name}. ${r.prompt}`).join('\n\n'));
+ else if(b.id==='progress'){const l=f=>R.filter(f).map(r=>r.name).join(', ')||'0';copy(b,`${D.title}. ${t.done}: ${l(r=>done.has(r.id))}. ${t.left}: ${l(r=>!done.has(r.id))}.`)}});
+$('title').textContent=D.title;$('intro').textContent=D.intro||t.intro;$('note').textContent=D.note||t.note;
+document.querySelectorAll('[data-ui]').forEach(e=>{e.textContent=t[e.dataset.ui]});paint()}
+</script></body></html>

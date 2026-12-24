@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: subject-line-with-marks
+expected_outcome: |
+  A subject line that passes criteria taken from the marks, with skipped steps and their reasons listed.
+context:
+  scaffold_script: place-files.sh

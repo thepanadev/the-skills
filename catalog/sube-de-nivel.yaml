@@ -1,12 +1,12 @@
 id: sube-de-nivel
 nombre: Sube de nivel
-descripcion: Lee cómo pides las cosas y te descubre el siguiente escalón, sea un nombre, una técnica o una idea que cambia la pregunta, con prueba en tus prompts y algo para probar ya.
+descripcion: Lee cómo pides las cosas y te descubre el siguiente escalón, sea un nombre, una técnica o una idea que cambia la pregunta, con prueba en tus prompts y algo para probar ya. Siempre lo entrega como una página de escaleras por tema.
 tipo: propia
 origen:
   autor: thepanadev
   repo: https://github.com/thepanadev/the-skills
   ruta: plugins/sube-de-nivel
-  version: 0.2.0
+  version: 0.3.0
 licencia:
   spdx: MIT
   archivo: plugins/sube-de-nivel/LICENSE
@@ -14,7 +14,7 @@ licencia:
   obligaciones: Mantener el aviso de copyright en las copias.
 componentes:
   skills: [sube-de-nivel]
-  scripts: [plugins/sube-de-nivel/skills/sube-de-nivel/scripts/collect_prompts.py]
+  scripts: [plugins/sube-de-nivel/skills/sube-de-nivel/scripts/collect_prompts.py, plugins/sube-de-nivel/skills/sube-de-nivel/scripts/build_index.py]
   red: Ninguna propia. Pide al agente comprobar cada concepto en la web.
   credenciales: ninguna. El script tapa los formatos de clave más comunes que encuentre en los prompts.
   escribe_en: ["~/.claude/sube-de-nivel/ledger.md, solo si el usuario acepta", "el archivo que se indique en --out"]
@@ -26,5 +26,5 @@ puertas:
   funciona: pendiente
   caso_real: pendiente
   calidad: pendiente
-revisiones: [reviews/sube-de-nivel/2026-12-22.md]
+revisiones: [reviews/sube-de-nivel/2026-12-22.md, reviews/sube-de-nivel/2026-12-24.md]
 notas: Falta probar el script con un historial real, que Fer valide su caso y medir cuándo se activa sola.

@@ -1,0 +1,3 @@
+# Subject lines I marked for my gardening newsletter
+YES: The slug that ate my March | Eleven beans, one string | What the frost left | My neighbour prunes at night | A bucket, a brick, a fig tree | The tomato I refuse to name | Compost smells like Sunday | Two weeks without the hose | The wrong seed, on purpose | Rain at last, and too much
+NO: 5 tips for a better garden | Don't miss our spring special! | Gardening made easy | Your ultimate guide to roses | Newsletter #14: April update | Unlock the secrets of soil | Are you making these mistakes? | Spring is here! | Everything you need to know about compost | Boost your harvest today

@@ -1,0 +1,10 @@
+{
+  "name": "juez",
+  "description": "Una IA crea y otra distinta puntúa lo que se ve con tus criterios, hasta que pase. Te enseña la que pasa, las notas y lo descartado, y antes comprueba si el juez se parece a ti.",
+  "version": "0.1.0",
+  "author": {
+    "name": "thepanadev"
+  },
+  "repository": "https://github.com/thepanadev/the-skills",
+  "license": "MIT"
+}

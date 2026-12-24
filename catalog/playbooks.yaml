@@ -1,0 +1,30 @@
+id: playbooks
+nombre: Playbooks
+descripcion: Recetas que ponen varias skills en orden y marcan dónde decides tú. La primera va del gusto a la pieza terminada, con playbooks y juez.
+tipo: propia
+origen:
+  autor: thepanadev
+  repo: https://github.com/thepanadev/the-skills
+  ruta: plugins/playbooks
+  version: 0.1.0
+licencia:
+  spdx: MIT
+  archivo: plugins/playbooks/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
+componentes:
+  skills: [playbooks]
+  scripts: []
+  red: Ninguna propia. Puede publicar una página privada si el agente tiene con qué.
+  credenciales: ninguna
+  escribe_en: []
+  dependencias: ninguna
+estado: en-revision
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pendiente
+  funciona: pendiente
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: [reviews/playbooks/2026-12-24.md]
+notas: Necesita afinalo y juez. Falta usarla en un caso real, una lectura independiente y medir cuándo se activa.
