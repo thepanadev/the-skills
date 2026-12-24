@@ -6,7 +6,7 @@ origen:
   autor: thepanadev
   repo: https://github.com/thepanadev/the-skills
   ruta: plugins/domina-skills
-  commit: 07208048ef28474cd24d2dbe194062fe6747e0c4
+  commit: 16b026627fe1f9dac970323cb452f92804405d64
   version: 0.3.0
 licencia:
   spdx: MIT
