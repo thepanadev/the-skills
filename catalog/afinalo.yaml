@@ -1,0 +1,30 @@
+id: afinalo
+nombre: Afínalo
+descripcion: Encuentra lo que te gusta cuando no sabes explicarlo. 16 opciones cortas para marcar sí o no, dos o tres rondas y tu gusto escrito en reglas.
+tipo: propia
+origen:
+  autor: thepanadev
+  repo: https://github.com/thepanadev/the-skills
+  ruta: plugins/afinalo
+  version: 0.1.0
+licencia:
+  spdx: MIT
+  archivo: plugins/afinalo/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
+componentes:
+  skills: [afinalo]
+  scripts: []
+  red: Ninguna propia. Puede publicar una página privada si el agente tiene con qué.
+  credenciales: ninguna
+  escribe_en: []
+  dependencias: ninguna
+estado: en-revision
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pendiente
+  funciona: pendiente
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: [reviews/afinalo/2026-12-24.md]
+notas: El método se usó en dos casos reales antes de escribir la skill. Falta usar la skill misma y medir cuándo se activa.
