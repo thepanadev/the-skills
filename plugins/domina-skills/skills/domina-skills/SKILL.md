@@ -1,9 +1,9 @@
 ---
-name: skill-enabler
+name: domina-skills
 description: Help non-experts achieve professional results with specialized skills. Inspect a target skill and its environment, identify implicit expertise and missing steps, research and propose concrete alternatives, guide decisions layer by layer, maintain an evolving brief, and prepare validated handoffs. Use when a user wants to get better results from an unfamiliar skill, tool, workflow, or specialist domain.
 ---
 
-# Skill Enabler
+# Domina Skills
 
 ## Mission
 
@@ -117,10 +117,10 @@ Every time a skill is tried, leave a single page with a menu. Keep text short; l
 | --- | --- |
 | Playground | The working result or prototype, with controls for the options under discussion. |
 | Brief & decisions | One card per decision with a screenshot, a status chip (approved, proposed, rejected, open), a filter, and a link that opens the playground in that state. Evidence as linked chips. |
-| Concepts & flow | Diagrams: the skill-enabler loop with the current step highlighted, the gap analysis (explicit, implicit, missing, uncertain), and how the target skill or tool works in this case. |
+| Concepts & flow | Diagrams: the domina-skills loop with the current step highlighted, the gap analysis (explicit, implicit, missing, uncertain), and how the target skill or tool works in this case. |
 | Learnings & limits | How far the agent got per area, where it stopped, the handoff flow, and researched provider cards (free and paid, with sources and the date checked). Short lessons for the next trial. |
 
-Put the page where the project's own instructions say demos live. If they say nothing, keep it with the user's project and ask before publishing it anywhere. Add a README that says it was made with skill-enabler and which skill it tested.
+Put the page where the project's own instructions say demos live. If they say nothing, keep it with the user's project and ask before publishing it anywhere. Add a README that says it was made with domina-skills and which skill it tested.
 
 ## Research and evidence rules
 
@@ -146,7 +146,7 @@ Put the page where the project's own instructions say demos live. If they say no
 
 ## Definition of success
 
-Skill Enabler succeeds when a person without specialist domain expertise can transform an initial, incomplete intention into an informed, feasible specification and use the appropriate specialized capabilities to achieve a result that meets the agreed criteria.
+Domina Skills succeeds when a person without specialist domain expertise can transform an initial, incomplete intention into an informed, feasible specification and use the appropriate specialized capabilities to achieve a result that meets the agreed criteria.
 
 Success is measured by the quality of decisions enabled and the result achieved—not by the volume of research, prompts, or documentation produced.
 

@@ -10,7 +10,7 @@
    con entradas de prueba propias y salida a una carpeta temporal. Valida manifiestos con
    `claude plugin validate`. Puerta 3. Si pasan 1 a 3, estado `revisada`.
 5. **Caso real.** Úsala en una tarea real. Si la skill es de un dominio que Fer no domina,
-   úsala junto con `skill-enabler`. Enlaza el brief o el resultado en el informe. Puerta 4.
+   úsala junto con `domina-skills`. Enlaza el brief o el resultado en el informe. Puerta 4.
    La página de ejemplo va en `thepanadev/the-pana-lab`, en `demos/<skill>-<caso>/` con su `lab.json`,
    y se enlaza en el campo `demos:` de la ficha.
 6. **Calidad.** Verifica con fuentes los datos de dominio que la skill da por ciertos y
