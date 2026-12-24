@@ -32,5 +32,5 @@ puertas:
 revisiones: [reviews/transitions-dev/2026-12-21.md]
 notas: >-
   Solo se revisó la skill transitions-dev, no las otras tres del repo ni la versión de pago.
-  Conviene usarla con skill-enabler: acierta en qué animar, pero sus recetas necesitan
+  Conviene usarla con domina-skills: acierta en qué animar, pero sus recetas necesitan
   ajustes. Caso real: la portada de the-pana-lab, versión expresiva elegida por Fer.

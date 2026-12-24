@@ -1,9 +1,9 @@
 ---
-name: next-rung
+name: sube-de-nivel
 description: Discover what the user does not know they can ask for. Reads the user's own prompts as evidence of where they stand in each topic they care about, then surfaces the few concepts, techniques and model capabilities that are their next step, or that change how they see the problem, each with proof from their prompts and something to try now. Use whenever the user wants to level up, get to an expert or "top 1%" level, asks "what am I missing", "what don't I know", "what else could I ask for", "how would an expert ask this", "surprise me with what you can do", asks to review or analyze their prompts, or feels their results are stuck at the same level. In Spanish, "subir de nivel", "siguiente escalón", "qué me falta por saber", "qué no sé que puedo pedir", "analiza mis prompts", "índice de escalones". Not for polishing one prompt, or for finding gaps in a single coding task's spec.
 ---
 
-# Next Rung
+# Sube de Nivel
 
 People can't ask for what they don't know exists. The user's prompts show where their knowledge ends: what they name, what they describe without a name, what they leave for you to decide, and what never comes up. Read that edge and hand them the next thing to grab.
 
@@ -101,7 +101,7 @@ Don't grade the person or flatter them. Say what the prompts show: "you describe
 
 ### 7. Remember
 
-Keep a small ledger so the next run starts higher. Use the memory system available, or else ask to create `~/.claude/next-rung/ledger.md`. If nothing can be saved, skip it. It is personal: never put it, or quotes from their prompts, in a public repository.
+Keep a small ledger so the next run starts higher. Use the memory system available, or else ask to create `~/.claude/sube-de-nivel/ledger.md`. If `~/.claude/next-rung/ledger.md` exists, from when this skill had that name, carry on with its contents. If nothing can be saved, skip it. It is personal: never put it, or quotes from their prompts, in a public repository.
 
 ```markdown
 | Concept | Topic | Kind | Needs first | Status | Evidence | Date |

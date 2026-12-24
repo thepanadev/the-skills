@@ -7,7 +7,7 @@ partir de las fichas con estado `aprobada`:
 
 ```
 /plugin marketplace add thepanadev/the-skills
-/plugin install skill-enabler@the-pana-approved
+/plugin install domina-skills@the-pana-approved
 ```
 
 - **Propias:** el código vive en `plugins/<id>/` y el marketplace apunta con ruta relativa.
