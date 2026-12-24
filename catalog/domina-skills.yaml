@@ -1,20 +1,20 @@
-id: skill-enabler
-nombre: Skill Enabler
+id: domina-skills
+nombre: Domina skills
 descripcion: Capa intermedia que ayuda a un no experto a sacar resultados profesionales de una skill especializada. Inspecciona, investiga, propone opciones y mantiene un brief.
 tipo: propia
 origen:
   autor: thepanadev
   repo: https://github.com/thepanadev/the-skills
-  ruta: plugins/skill-enabler
+  ruta: plugins/domina-skills
   commit: 07208048ef28474cd24d2dbe194062fe6747e0c4
-  version: 0.2.0
+  version: 0.3.0
 licencia:
   spdx: MIT
-  archivo: plugins/skill-enabler/LICENSE
+  archivo: plugins/domina-skills/LICENSE
   redistribuible: true
   obligaciones: Mantener el aviso de copyright en las copias.
 componentes:
-  skills: [skill-enabler]
+  skills: [domina-skills]
   scripts: []
   red: Ninguna propia. Pide al agente investigar en la web cuando haga falta.
   credenciales: ninguna
@@ -27,10 +27,10 @@ puertas:
   funciona: pasa
   caso_real: pasa
   calidad: pendiente
-revisiones: [reviews/skill-enabler/2026-12-21.md]
+revisiones: [reviews/domina-skills/2026-12-21.md]
 demos:
   - https://lab.thepana.dev/transitions-dev-galeria/
   - https://lab.thepana.dev/vgpu-holo-stickers/
 notas: >-
   Falta la puerta 5: medir cuándo se activa sola. El commit fijado es el último que cambió
-  plugins/skill-enabler; si esa carpeta cambia, hay que revisarla otra vez.
+  plugins/domina-skills; si esa carpeta cambia, hay que revisarla otra vez.
