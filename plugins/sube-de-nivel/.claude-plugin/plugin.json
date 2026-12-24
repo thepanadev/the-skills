@@ -1,7 +1,7 @@
 {
   "name": "sube-de-nivel",
-  "description": "Lee cómo pides las cosas y te descubre el siguiente escalón: el nombre, la técnica o la idea que aún no sabes que puedes pedir.",
-  "version": "0.2.0",
+  "description": "Lee cómo pides las cosas y te descubre el siguiente escalón: el nombre, la técnica o la idea que aún no sabes que puedes pedir, dibujados como escaleras.",
+  "version": "0.3.0",
   "author": { "name": "thepanadev" },
   "repository": "https://github.com/thepanadev/the-skills",
   "license": "MIT"
