@@ -1,0 +1,10 @@
+{
+  "name": "playbooks",
+  "description": "Recetas que ponen varias skills en orden y marcan dónde decides tú. La primera va del gusto a la pieza terminada, con afinalo y juez.",
+  "version": "0.1.0",
+  "author": {
+    "name": "thepanadev"
+  },
+  "repository": "https://github.com/thepanadev/the-skills",
+  "license": "MIT"
+}
