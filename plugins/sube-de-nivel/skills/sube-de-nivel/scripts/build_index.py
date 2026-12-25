@@ -11,6 +11,9 @@ from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "stairs.html"
 STATUSES = {"ahead", "offered", "tried", "owned"}
+# What fits in one phone screen without scrolling
+ROOM = {"name": 32, "controls": 190, "prompt": 240, "check": 100, "evidence": 130}
+MAX_RUNGS, MAX_TOPICS = 5, 7
 REQUIRED = ("id", "topic", "name", "controls", "prompt", "check")
 
 
@@ -62,6 +65,18 @@ def find_loop(needs):
     return next((loop for i in needs if (loop := visit(i, []))), None)
 
 
+def tight(data):
+    rungs = data["rungs"]
+    out = [f"{r['id']}: {k} has {len(r[k])} characters, over {most}"
+           for r in rungs for k, most in ROOM.items() if len(r.get(k) or "") > most]
+    for t in data["topics"]:
+        if (n := sum(r["topic"] == t["id"] for r in rungs)) > MAX_RUNGS:
+            out.append(f"{t['id']}: {n} rungs, over {MAX_RUNGS}")
+    if len(data["topics"]) > MAX_TOPICS:
+        out.append(f"{len(data['topics'])} topics, over {MAX_TOPICS}")
+    return out
+
+
 def build(data):
     # "<" is escaped so that no text can close the script tag that carries the data
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
@@ -79,6 +94,8 @@ def main():
         sys.exit("The index has problems:\n- " + "\n- ".join(found))
     args.out.write_text(build(data), encoding="utf-8")
     print(f"{args.out}: {len(data['rungs'])} rungs in {len(data['topics'])} topics")
+    if long := tight(data):
+        print("Too long for one phone screen:\n- " + "\n- ".join(long))
 
 
 if __name__ == "__main__":

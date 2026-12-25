@@ -9,7 +9,7 @@ People can't ask for what they don't know exists. The user's prompts show where 
 
 The result is a change in what the user can ask for. A list of interesting concepts is a failure, even a good list, because anyone could get it from a search. What only you can give is the match between this person's words and the one idea that unlocks them.
 
-Every run ends in the same place: a page with the user's topics drawn as staircases, where they tap a step to see what it gives them and copy the prompt. It is how they explore, choose a branch and see how far they have come.
+Every run ends in the same place: a page with the user's topics drawn as staircases, where a figure marks the step they are on and they tap any step to see what it gives them and copy the prompt. It is how they explore, choose a branch and see how far they have come.
 
 ## Workflow
 
@@ -82,7 +82,7 @@ Offer three at most in your reply, or in the file they asked for. One strong run
 
 ### 6. Draw the staircase
 
-Write the index as JSON and build the page with the bundled script. Don't write the page yourself: the template already handles the unlocking, the marks and the copy buttons.
+Write the index as JSON and build the page with the bundled script. Don't write the page yourself: the template already handles where they are, the marks and the copy buttons, and fits everything in one phone screen without scrolling.
 
 ```bash
 python3 <skill>/scripts/build_index.py index.json --out index.html
@@ -103,13 +103,15 @@ python3 <skill>/scripts/build_index.py index.json --out index.html
 ```
 
 - Start from the ledger and keep the same `id` for the page and the rungs between runs, so the user's marks survive. Leave out rejected rungs.
-- `needs` lists the rungs that must come first, and only real dependencies: the user should fail at the upper one without the lower. The height of each step comes from it. One rung that joins several topics can go in the topic `top`.
+- Write for a phone. Everything has to be readable without scrolling, so keep a name under 32 characters, `controls` under 190, `prompt` under 240, `check` under 100 and `evidence` under 130, with at most five rungs in a topic and seven topics. The script tells you what runs over. Say it shorter or split the topic, rather than shrinking the page.
+- `needs` lists the rungs that must come first, and only real dependencies: the user should fail at the upper one without the lower. The order of the steps comes from it.
+- `status` places the figure. It stands on the last step in a row that is `tried` or `owned`, and the page names the one after it as next. So a wrong status tells them they are somewhere they aren't. One rung that joins several topics can go in the topic `top`.
 - Stop a branch where the evidence stops. A short staircase is honest; a padded one isn't. Two or three topics with two or three steps each is plenty for a first run.
 - `start` is the rung you'd bet on, so the page opens on it.
 - `lang` has built-in labels for `en` and `es`. For another language, pass them all in `ui`, with the keys listed at the top of the template's script.
 - The script rejects missing fields, unknown prerequisites and loops. Fix the data, not the script.
 
-Look at the page once at phone and desktop width. Then show it the best way available here: a private page or artifact, or else the file itself. It holds quotes from their prompts, so never publish it openly. If you can't produce a file at all, draw the stairs as text and say why.
+Look at the page once at phone size, 390 by 664, and at desktop size. On the phone, check that you can tell in a second which step they are on, and that no text is cut. Then show it the best way available here: a private page or artifact, or else the file itself. It holds quotes from their prompts, so never publish it openly. If you can't produce a file at all, draw the stairs as text and say why.
 
 If an index already exists, update that page instead of making another. The page carries its own data, in the script tag with the id `data`, so you can start from there.
 
