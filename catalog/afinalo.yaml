@@ -6,7 +6,7 @@ origen:
   autor: thepanadev
   repo: https://github.com/thepanadev/the-skills
   ruta: plugins/afinalo
-  version: 0.1.0
+  version: 0.2.0
 licencia:
   spdx: MIT
   archivo: plugins/afinalo/LICENSE

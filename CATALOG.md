@@ -7,6 +7,7 @@ Puertas, en orden: origen y licencia · lectura y seguridad · funciona · caso 
 | Skill | Tipo | Licencia | Estado | Puertas | Revisión | Demos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [afinalo](catalog/afinalo.yaml)  | propia | MIT | `en-revision` | ✅ ⏳ ⏳ ⏳ ⏳ | [informe](reviews/afinalo/2026-12-24.md) |  |
+| [afterglow](catalog/afterglow.yaml)  | propia | MIT | `en-revision` | ✅ ⏳ ✅ ⏳ ⏳ | [informe](reviews/afterglow/2026-12-26.md) | [demo](https://lab.thepana.dev/luz-apagada/) |
 | [juez](catalog/juez.yaml)  | propia | MIT | `en-revision` | ✅ ⏳ ⏳ ⏳ ⏳ | [informe](reviews/juez/2026-12-24.md) |  |
 | [playbooks](catalog/playbooks.yaml)  | propia | MIT | `en-revision` | ✅ ⏳ ⏳ ⏳ ⏳ | [informe](reviews/playbooks/2026-12-24.md) |  |
 | [sube-de-nivel](catalog/sube-de-nivel.yaml)  | propia | MIT | `en-revision` | ✅ ⏳ ⏳ ⏳ ⏳ | [informe](reviews/sube-de-nivel/2026-12-25.md) |  |

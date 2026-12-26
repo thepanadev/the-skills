@@ -51,6 +51,17 @@ Invite the no marks too. They say as much as the yes marks.
 
 A yes can be taken back. A name that is funny in a list of 16 may be wrong once it stands for something. Before you apply anything, show each winner next to the thing it will be used for, and ask for a final yes.
 
+## When almost everything is a yes
+
+More than about three quarters yes means the marks no longer separate anything. Another yes or no round would give the same answer. Keep the options and change the question: duels.
+
+- Show two at a time and ask which one stays. Choosing forces the preference that a yes hides.
+- Sixteen options take 15 duels as a knockout. Pair options that differ on an axis, so each duel also says something about that axis.
+- Give each option its next improvement before the duels, so the round adds something to look at.
+- Keep both choices in fixed places, allow undo, and count wins per axis as well as the winner.
+- A knockout finds a favourite, not a ranking: second place depends on who met whom. If the order matters, let the finalists all meet each other.
+- Losing a duel is not a no. Everything keeps its yes, and what lost can come back later.
+
 ## Rounds 2 and 3: cross
 
 - **Round 2**: 14 options that cross what the winners share, and 2 surprises from outside that taste. The surprises keep you from closing in on the first thing that worked. Say how many surprises there are, and which they were only after the marks.
@@ -77,4 +88,4 @@ Then apply the choice. Changing something already public, such as an address or 
 
 ## Where it comes from
 
-The cycle is close to interactive evolutionary computation (Takagi, 2001). Showing many different options at once is a design gallery (Marks et al., 1997). Spreading the axes comes from conjoint analysis. Turning choices into written rules is close to inverse constitutional AI ([arXiv 2406.06560](https://arxiv.org/abs/2406.06560)). Asking a model for a wider spread of answers has been studied as verbalized sampling ([arXiv 2510.01171](https://arxiv.org/abs/2510.01171)).
+The cycle is close to interactive evolutionary computation (Takagi, 2001). Showing many different options at once is a design gallery (Marks et al., 1997). Spreading the axes comes from conjoint analysis. Duels are the method of paired comparison (Thurstone, 1927). Turning choices into written rules is close to inverse constitutional AI ([arXiv 2406.06560](https://arxiv.org/abs/2406.06560)). Asking a model for a wider spread of answers has been studied as verbalized sampling ([arXiv 2510.01171](https://arxiv.org/abs/2510.01171)).
