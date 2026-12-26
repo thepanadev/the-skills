@@ -34,6 +34,12 @@ Same size, same framing, black where nothing happens:
 - `glow`: only what stores light. Few areas and plenty of black. Real paint is mostly green, aqua or blue.
 - `uv`: only what the black light shows. Pink, orange and yellow-green separate well from the glow.
 
+Three more are optional. Add one only when the scene needs what it tells:
+
+- `pace`: a grey picture of how long each area lasts. White lasts `tau`, dark grey goes first. Whatever stays lit last is what people remember.
+- `solid`: white where something blocks light. The glow then lights its surroundings and leaves shadows behind objects.
+- `lens`: another finished picture, seen only inside the `lens` lamp. Infrared, X-ray, raking light. Swap it with `glow.maps({ lens })` to change lamps.
+
 They can come from a 2D canvas, an illustration tool or a 3D render. With 3D, render once with lights, then twice more with every material swapped for flat black or its emission colour: objects then hide each other correctly in all three. The recipe is in [references/maps.md](references/maps.md).
 
 Look at the three side by side before going on. Most bad results are bad maps.
@@ -69,8 +75,9 @@ What to adjust, in this order:
 3. **What adapts slowly is the eye.** The unlit room appears over a couple of seconds; the paint doesn't wait for it.
 4. **Black-light ink dies with the lamp.** It leaves no trail.
 5. **The light goes out as a light would.** No blinds, curtains or wipes.
-6. **Cold hides the glow without spending it. Heat makes it brighter and shorter.**
-7. **On a phone the lamp sits above the finger.** `followPointer` does this.
+6. **Sound falls with the light.** If touching a thing also sounds, give the note the same `1 / (1 + t/tau)` envelope, and start audio only from a tap.
+7. **Cold hides the glow without spending it. Heat makes it brighter and shorter.**
+8. **On a phone the lamp sits above the finger.** `followPointer` does this.
 
 ## 5. Keep it usable
 
@@ -86,6 +93,6 @@ If you edited the engine, run `node scripts/check.cjs`. It needs Playwright, and
 
 It passes when someone who sees only the dark capture can say what it adds to the lit one.
 
-Tell the user what is accelerated or simplified. The usual list: the fade is sped up, all pigments share one `tau`, and `spill` is blurred light without shadows.
+Tell the user what is accelerated or simplified. The usual list: the fade is sped up, shadows are worked out on the flat picture and not in 3D, and without a `solid` map the spilled light goes through objects.
 
 The numbers behind this, with their sources and doubts, are in [references/physics.md](references/physics.md). Read it before claiming anything about real materials.
