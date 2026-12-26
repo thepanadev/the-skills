@@ -1,0 +1,31 @@
+id: afterglow
+nombre: Afterglow
+descripcion: Escenas que cuentan otra cosa al apagar la luz. Trae un motor probado con pintura que guarda luz, tinta de luz negra, linterna, frío y calor, y las reglas para que parezca de verdad.
+tipo: propia
+origen:
+  autor: thepanadev
+  repo: https://github.com/thepanadev/the-skills
+  ruta: plugins/afterglow
+  version: 0.1.0
+licencia:
+  spdx: MIT
+  archivo: plugins/afterglow/LICENSE
+  redistribuible: true
+  obligaciones: Mantener el aviso de copyright en las copias.
+componentes:
+  skills: [afterglow]
+  scripts: [check.cjs]
+  red: Ninguna. La prueba abre un servidor local mientras corre.
+  credenciales: ninguna
+  escribe_en: []
+  dependencias: El motor, ninguna. La prueba necesita Playwright con Chromium.
+estado: en-revision
+puertas:
+  origen_licencia: pasa
+  lectura_seguridad: pendiente
+  funciona: pasa
+  caso_real: pendiente
+  calidad: pendiente
+revisiones: [reviews/afterglow/2026-12-26.md]
+demos: [https://lab.thepana.dev/luz-apagada/]
+notas: El nombre es provisional. La demo es anterior al motor y sirvió de base. Faltan una lectura independiente, un caso real terminado y probar en Safari y en un móvil de verdad.
