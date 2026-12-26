@@ -244,6 +244,7 @@ export function createAfterglow(canvas, { maps, seed = 1, ...options } = {}) {
 }
 
 // Finger or mouse as the lamp. On touch the lamp sits above the finger, which would hide it otherwise.
+// Controls placed over the scene keep their clicks: the pointer is only captured outside them.
 export function followPointer(glow, el, { kind = 'uv', lift = 52, hover = true } = {}) {
   const k = () => (typeof kind === 'function' ? kind() : kind);
   const move = (e) => {
@@ -252,7 +253,7 @@ export function followPointer(glow, el, { kind = 'uv', lift = 52, hover = true }
     glow.lamp(k(), (e.clientX - r.left) / r.width, (e.clientY - r.top - (e.pointerType === 'mouse' ? 0 : lift)) / r.height);
   };
   let down = false; const off = () => { down = false; glow.lamp(null); };
-  const on = { pointerdown: (e) => { down = true; try { el.setPointerCapture(e.pointerId); } catch {} move(e); }, pointermove: (e) => { if (down || (hover && e.pointerType === 'mouse')) move(e); }, pointerup: (e) => { if (e.pointerType === 'mouse' && hover) down = false; else off(); }, pointercancel: off, pointerleave: off };
+  const on = { pointerdown: (e) => { down = true; if (!e.target.closest?.('button, a, input, label')) try { el.setPointerCapture(e.pointerId); } catch {} move(e); }, pointermove: (e) => { if (down || (hover && e.pointerType === 'mouse')) move(e); }, pointerup: (e) => { if (e.pointerType === 'mouse' && hover) down = false; else off(); }, pointercancel: off, pointerleave: off };
   for (const n in on) el.addEventListener(n, on[n]);
   return () => { for (const n in on) el.removeEventListener(n, on[n]); glow.lamp(null); };
 }
